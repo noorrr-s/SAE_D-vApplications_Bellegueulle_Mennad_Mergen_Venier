@@ -9,6 +9,12 @@ public class ClasseModele {
     private List<AttributModele> attributs;
     private List<MethodeModele> methodes;
 
+    public ClasseModele(String nom) {
+        this.nom = nom;
+        this.attributs = new ArrayList<>();
+        this.methodes = new ArrayList<>();
+    }
+
     public void ajouterAttribut(AttributModele a){
         if(attributs == null){
             attributs = new ArrayList<>();
