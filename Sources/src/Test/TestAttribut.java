@@ -12,8 +12,8 @@ public class TestAttribut {
         assertEquals("nom", attribut.getNom());
         assertEquals("String", attribut.getType());
         assertEquals("Private", attribut.getVisibilite());
-
     }
+
 
 
 }
