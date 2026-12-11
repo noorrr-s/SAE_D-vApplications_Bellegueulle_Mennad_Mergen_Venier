@@ -1,0 +1,25 @@
+SAE 3.01 - Itération 1 : Fonctionnalités réalisées
+Équipe : Bellegueulle, Mennad, Mergen, Venier
+
+Pour cette première itération, on s'est concentrés sur le fonctionnement dans le terminal (sans l'interface JavaFX) afin de poser les bases du modèle et de l'introspection.
+
+Conception
+- Réalisation du diagramme de classes pour définir la structure de nos données (classes, attributs, constructeurs, méthodes).
+
+Modèle de données - Classes Principales
+- Création des classes de base pour représenter une classe Java :
+    - ClasseModele : stocke les infos d'une classe.
+    - AttributModele : représente un attribut.
+    - ConstructeurModele : représente un constructeur.
+    - MethodeModele : représente une méthode.
+
+Introspection
+- Extraction des attributs et méthodes (bientôt constructeur) d'une classe Java compilée.
+- Création automatique des objets du modèle à partir de ces données.
+
+Tests unitaires
+- Tests pour chaque classe du modèle : Test ClasseModele, Test AttributModele, Test ConstructeurModele, Test MethodeModele.
+- Test Introspection pour vérifier que les membres d'une classe sont bien récupérés.
+
+Cas d'utilisation avancé :
+- UC1 (Analyse d'une classe) : le socle technique fonctionne en backend/terminal. L'interface JavaFX (Classe Main) et l'export seront faits dans les prochaines itérations.
