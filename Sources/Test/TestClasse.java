@@ -1,5 +1,3 @@
-package Test;
-
 import Modele.MethodeModele;
 import Modele.AttributModele;
 import Modele.ClasseModele;
@@ -30,6 +28,7 @@ public class TestClasse {
         assertEquals("getNom", classe.getMethodes().get(0).getNom());
     }
 
+    @Test
     public void testAjoutConstructeur() {
         ClasseModele classe = new ClasseModele("Personne");
         ConstructeurModele constructeur = new ConstructeurModele("Personne", "Public");
