@@ -1,5 +1,3 @@
-package Test;
-
 import Modele.AttributModele;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
