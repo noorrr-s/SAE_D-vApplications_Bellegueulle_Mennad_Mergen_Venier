@@ -1,5 +1,3 @@
-package Test;
-
 import Modele.MethodeModele;
 import Modele.AttributModele;
 import Modele.ClasseModele;
