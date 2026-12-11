@@ -24,4 +24,8 @@ public class MethodeModele {
         return visibilite;
     }
 
+    @Override
+    public String toString() {
+        return nom + "() : " + typeRetour + " (" + visibilite + ")";
+    }
 }
