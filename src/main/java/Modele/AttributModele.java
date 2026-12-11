@@ -23,4 +23,9 @@ public class AttributModele {
     public String getVisibilite() {
         return visibilite;
     }
+
+    @Override
+    public String toString() {
+        return nom + " : " + type + " (" + visibilite + ")";
+    }
 }
