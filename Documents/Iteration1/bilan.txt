@@ -1,0 +1,26 @@
+SAE 3.01 - Bilan de l'Itération 1
+
+Équipe : Bellegueulle, Mennad, Mergen, Venier
+
+1. État général de la version
+- Base du modèle opérationnel : DiagrammeModele, ClasseModele, AttributModele, ConstructeurModele, MethodeModele.
+- Introspection fonctionnelle en ligne de commande (dans Main) sur une classe compilée :
+  extraction des attributs et des méthodes.
+- Pas d'interface graphique JavaFX dans cette itération (prévue pour l'itération 2).
+
+2. Tests
+- Tests unitaires dans src/main/Test/ :
+  TestAttribut, TestClasse, TestConstructeur, TestDiagramme, TestMethode, IntrospectionTest
+  (avec les classes exemples ClasseVide et Exemple).
+
+3. Bugs connus et limitations
+- Introspection : l'extraction des constructeurs et des types des paramètres des méthodes n'est pas encore implémentée.
+- Main : prend uniquement le nom d'une classe en argument, pas encore un chemin de dossier/package.
+
+4. Écarts par rapport au planning
+- Les tâches liées à la lecture d'un dossier/package et à l'affichage UML complet ont été décalées pour l'Itération 2.
+
+5. Prochaines étapes (Itération 2)
+- Finaliser l'extraction des constructeurs et méthodes
+- Mettre en place le modèle des relations et leur détection par introspection.
+- Mettre en place l'architecture MVC et les premières vues JavaFX.
