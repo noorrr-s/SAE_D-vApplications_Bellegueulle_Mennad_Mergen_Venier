@@ -1,4 +1,5 @@
 import Modele.ClasseModele;
+import Modele.Introspection;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -15,6 +16,7 @@ class IntrospectionTest {
 
         assertEquals(3, resultat.getAttributs().size());
         assertEquals(3, resultat.getMethodes().size());
+        assertEquals(2, resultat.getConstructeurs().size());
     }
 
     @Test
@@ -28,5 +30,6 @@ class IntrospectionTest {
 
         assertEquals(0, resultat.getAttributs().size());
         assertEquals(0, resultat.getMethodes().size());
+        assertEquals(1, resultat.getConstructeurs().size());
     }
 }
