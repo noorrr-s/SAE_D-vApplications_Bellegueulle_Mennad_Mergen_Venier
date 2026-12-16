@@ -14,6 +14,11 @@ public class Main {
 
             System.out.println("Analyse de la classe : " + args[0]);
 
+            System.out.println("\n--- Constructeur ---");
+            for (int i = 0; i < resultat.getConstructeurs().size(); i++) {
+                System.out.println(resultat.getConstructeurs().get(i));
+            }
+
             System.out.println("\n--- Attributs ---");
             for (int i = 0; i < resultat.getAttributs().size(); i++) {
                 System.out.println(resultat.getAttributs().get(i));

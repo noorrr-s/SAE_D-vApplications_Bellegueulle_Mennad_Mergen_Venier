@@ -6,11 +6,11 @@ import java.util.List;
 public class DiagrammeModele implements Sujet{
 
     private ArrayList<Observateur> observateurs;
-
     private List<ClasseModele> classes;
 
     public DiagrammeModele(){
         this.classes = new ArrayList<>();
+        this.observateurs = new ArrayList<>();
     }
 
     public void ajouterClasse(ClasseModele classe){

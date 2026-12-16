@@ -38,7 +38,7 @@ public class Introspection {
         Constructor[] constructeurs = classeJava.getDeclaredConstructors();
 
         for (Constructor constructeur : constructeurs) {
-            String nom = constructeur.getName();
+            String nom = constructeur.getDeclaringClass().getSimpleName();
             String visibilite = Modifier.toString(
                     constructeur.getModifiers());
 
