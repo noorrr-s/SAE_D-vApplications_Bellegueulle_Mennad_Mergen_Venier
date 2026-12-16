@@ -56,53 +56,57 @@ public class Introspection {
     }
 
     public List<RelationModele> analyserRelations(Class<?> classeJava, Set<String> nomsClasses) {
-        List<RelationModele> relations = new ArrayList<>();
-        String source = classeJava.getSimpleName();
+        List<RelationModele> relations = new ArrayList<>(); // Liste des relations détectées
+        String source = classeJava.getSimpleName(); // Nom court de la classe analysée, origine des flèches
 
         // 1. Héritage (extends)
-        Class<?> parent = classeJava.getSuperclass();
+        Class<?> parent = classeJava.getSuperclass(); // Classe dont celle-ci hérite directement
         if (parent != null && nomsClasses.contains(parent.getSimpleName())) {
+            // Conserve l'héritage seulement si la classe mère apparaît dans le diagramme.
             relations.add(new RelationModele(source, parent.getSimpleName(), TypeRelation.HERITAGE, ""));
         }
 
         // 2. Implémentation (implements)
+        // Recherche les interfaces que la classe implémente directement.
         for (Class<?> iface : classeJava.getInterfaces()) {
             if (nomsClasses.contains(iface.getSimpleName())) {
+                // Ne représente que les interfaces présentes dans le diagramme.
                 relations.add(new RelationModele(source, iface.getSimpleName(), TypeRelation.IMPLEMENTATION, ""));
             }
         }
 
         //3. Associations (attributs)
-        for (Field f : classeJava.getDeclaredFields()) {
-            Class<?> type = f.getType();
-            String nomType = type.getSimpleName();
+        for (Field f : classeJava.getDeclaredFields()) { // Analyse les attributs déclarés dans cette classe
+            Class<?> type = f.getType(); // Type de l'attribut
+            String nomType = type.getSimpleName(); // Nom court du type, sans son package
 
             if (nomsClasses.contains(nomType)) {
+                // Un attribut unique vers une classe du diagramme donne une multiplicité 1.
                 relations.add(new RelationModele(source, nomType, TypeRelation.ASSOCIATION, "1"));
 
             } else if (type.isArray()) {
-                String nomTab = type.getComponentType().getSimpleName();
+                String nomTab = type.getComponentType().getSimpleName(); // Type des éléments du tableau
 
                 if (nomsClasses.contains(nomTab)) {
+                    // Un tableau peut contenir plusieurs instances : multiplicité *.
                     relations.add(new RelationModele(source, nomTab, TypeRelation.ASSOCIATION, "*"));
                 }
 
             } else if (f.getGenericType() instanceof ParameterizedType) {
+                // Extrait les types génériques, par exemple Client dans List<Client>.
                 ParameterizedType pt = (ParameterizedType) f.getGenericType();
-
                 for (Type t : pt.getActualTypeArguments()) {
-
                     if (t instanceof Class<?>) {
-                        String nomCible = ((Class<?>) t).getSimpleName();
-
+                        String nomCible = ((Class<?>) t).getSimpleName(); // Type contenu dans le générique
                         if (nomsClasses.contains(nomCible)) {
+                            // Une collection d'instances donne une multiplicité *.
                             relations.add(new RelationModele(source, nomCible, TypeRelation.ASSOCIATION, "*"));
                         }
                     }
                 }
             }
         }
-        return relations;
+        return relations; // Renvoie toutes les relations trouvées
     }
 
     private void listeFichiersClass(File dossier, List<File> resultat) {
