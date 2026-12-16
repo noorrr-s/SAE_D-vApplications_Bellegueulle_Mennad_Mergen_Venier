@@ -1,6 +1,9 @@
 import Modele.ClasseModele;
+import Modele.DiagrammeModele;
 import Modele.Introspection;
 import org.junit.jupiter.api.Test;
+
+import java.io.File;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -31,5 +34,32 @@ class IntrospectionTest {
         assertEquals(0, resultat.getAttributs().size());
         assertEquals(0, resultat.getMethodes().size());
         assertEquals(1, resultat.getConstructeurs().size());
+    }
+
+    @Test
+    void testAnalyserPackageValide() throws Exception {
+        Introspection introspection = new Introspection();
+        File dossierClasses = new File("target/classes");        DiagrammeModele diagramme = introspection.analyserPackage(dossierClasses);
+
+        assertNotNull(diagramme);
+        assertTrue(diagramme.getClasses().size() >= 6);
+    }
+
+    @Test
+    void testAnalyserPackageNull() throws Exception {
+        Introspection introspection = new Introspection();
+        DiagrammeModele diagramme = introspection.analyserPackage(null);
+
+        assertNotNull(diagramme);
+        assertEquals(0, diagramme.getClasses().size());
+    }
+
+    @Test
+    void testAnalyserPackageInexistant() throws Exception {
+        Introspection introspection = new Introspection();
+        DiagrammeModele diagramme = introspection.analyserPackage(new File("dossierInexistant"));
+
+        assertNotNull(diagramme);
+        assertEquals(0, diagramme.getClasses().size());
     }
 }
