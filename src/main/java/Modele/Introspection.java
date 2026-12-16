@@ -1,7 +1,6 @@
-import Modele.AttributModele;
-import Modele.ClasseModele;
-import Modele.MethodeModele;
+package Modele;
 
+import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
@@ -30,11 +29,21 @@ public class Introspection {
             String nom = methode.getName();
             String typeRetour = methode.getReturnType().getSimpleName();
             String visibilite = Modifier.toString(
-                    methode.getModifiers()
-            );
+                    methode.getModifiers());
 
             MethodeModele nouvelleMethode = new MethodeModele(nom, typeRetour, visibilite);
             classeModele.ajouterMethode(nouvelleMethode);
+        }
+
+        Constructor[] constructeurs = classeJava.getDeclaredConstructors();
+
+        for (Constructor constructeur : constructeurs) {
+            String nom = constructeur.getDeclaringClass().getSimpleName();
+            String visibilite = Modifier.toString(
+                    constructeur.getModifiers());
+
+            ConstructeurModele nouveauConstructeur = new ConstructeurModele(nom, visibilite);
+            classeModele.ajouterConstructeur(nouveauConstructeur);
         }
 
         return classeModele;
