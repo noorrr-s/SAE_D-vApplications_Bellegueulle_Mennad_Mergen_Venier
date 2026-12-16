@@ -15,6 +15,7 @@ public class VueClasse extends VBox {
 
 
     public VueClasse(ClasseModele classe) {
+
         setSpacing(4);
         setPadding(new Insets(8));
         setMinWidth(220);
