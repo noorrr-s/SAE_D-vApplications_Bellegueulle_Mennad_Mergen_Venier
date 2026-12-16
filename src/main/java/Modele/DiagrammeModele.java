@@ -15,6 +15,7 @@ public class DiagrammeModele implements Sujet{
 
     public void ajouterClasse(ClasseModele classe){
         classes.add(classe);
+        notifierObservateurs();
     }
 
     public List<ClasseModele> getClasses() {

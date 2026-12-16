@@ -54,6 +54,7 @@ public class Introspection {
 
         return classeModele;
     }
+
     public List<RelationModele> analyserRelations(Class<?> classeJava, Set<String> nomsClasses) {
         List<RelationModele> relations = new ArrayList<>();
         String source = classeJava.getSimpleName();
@@ -102,6 +103,7 @@ public class Introspection {
             }
         }
         return relations;
+    }
 
     private void listeFichiersClass(File dossier, List<File> resultat) {
         File[] enfants = dossier.listFiles();
