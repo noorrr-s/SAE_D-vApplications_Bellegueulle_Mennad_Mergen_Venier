@@ -49,6 +49,7 @@ public class ClasseModele {
     public List<MethodeModele> getMethodes() {
         return methodes;
     }
+
     public List<ConstructeurModele> getConstructeurs() {
         return constructeurs;
     }

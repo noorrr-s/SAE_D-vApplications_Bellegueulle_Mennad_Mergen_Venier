@@ -1,4 +1,4 @@
-import Modele.ClasseModele;
+import Modele.*;
 
 public class Main {
     public static void main(String[] args) {
@@ -13,6 +13,11 @@ public class Main {
             ClasseModele resultat = introspection.analyserClasse(classeJava);
 
             System.out.println("Analyse de la classe : " + args[0]);
+
+            System.out.println("\n--- Constructeur ---");
+            for (int i = 0; i < resultat.getConstructeurs().size(); i++) {
+                System.out.println(resultat.getConstructeurs().get(i));
+            }
 
             System.out.println("\n--- Attributs ---");
             for (int i = 0; i < resultat.getAttributs().size(); i++) {

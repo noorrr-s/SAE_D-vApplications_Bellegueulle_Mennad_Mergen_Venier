@@ -3,12 +3,14 @@ package Modele;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DiagrammeModele {
+public class DiagrammeModele implements Sujet{
 
+    private ArrayList<Observateur> observateurs;
     private List<ClasseModele> classes;
 
     public DiagrammeModele(){
         this.classes = new ArrayList<>();
+        this.observateurs = new ArrayList<>();
     }
 
     public void ajouterClasse(ClasseModele classe){
@@ -19,4 +21,25 @@ public class DiagrammeModele {
         return classes;
     }
 
+    @Override
+    public void enregistrerObservateur(Observateur o) {
+        this.observateurs.add(o);
+    }
+
+    @Override
+    public void supprimerObservateur(Observateur o) {
+        int i = this.observateurs.indexOf(o);
+        if (i >= 0) {
+            this.observateurs.remove(i);
+        }
+    }
+
+    @Override
+    public void notifierObservateurs() {
+        for (int i = 0; i < this.observateurs.size(); i++) {
+            Observateur observer = this.observateurs.get(i);
+            observer.actualiser(this);
+        }
+
+    }
 }
