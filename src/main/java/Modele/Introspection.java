@@ -126,12 +126,14 @@ public class Introspection {
         return relatif.replace(File.separatorChar, '.');
     }   
 
-    public void analyserPackage(File dossierRacine) throws Exception {
+    public DiagrammeModele analyserPackage(File dossierRacine) throws Exception {
+        List<File> fichiersClass = new ArrayList<>();
+        DiagrammeModele diagramme = new DiagrammeModele();
+
         if (dossierRacine == null || !dossierRacine.isDirectory()) {
-            return;
+            return diagramme;
         }
 
-        List<File> fichiersClass = new ArrayList<>();
         listeFichiersClass(dossierRacine, fichiersClass);
 
         URL[] urls = new URL[]{dossierRacine.toURI().toURL()};
@@ -140,10 +142,10 @@ public class Introspection {
                 String nom = Nom(dossierRacine, fichier);
                 try {
                     Class<?> c = loader.loadClass(nom);
-                    DiagrammeModele diagramme = new DiagrammeModele();
                     diagramme.ajouterClasse(analyserClasse(c));
-                } catch (ClassNotFoundException | NoClassDefFoundError _) {}
+                } catch (ClassNotFoundException | NoClassDefFoundError ignored) {}
             }
         }
+        return diagramme;
     }
 }
