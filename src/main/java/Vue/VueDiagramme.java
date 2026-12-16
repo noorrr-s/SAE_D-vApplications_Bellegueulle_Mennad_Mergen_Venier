@@ -1,20 +1,26 @@
 package Vue;
+
 import Modele.ClasseModele;
 import Modele.DiagrammeModele;
+import Modele.Observateur;
+import Modele.Sujet;
 import javafx.scene.layout.Pane;
 
-public class VueDiagramme extends Pane {
+public class VueDiagramme extends Pane implements Observateur {
 
     private DiagrammeModele modele;
 
     public VueDiagramme(DiagrammeModele modele) {
         this.modele = modele;
-        actualiser();
+        this.modele.enregistrerObservateur(this);
+        actualiser(this.modele); // Afficher la vue initiale
     }
-    public void actualiser() {
-        getChildren().clear(); //recréer une nouvelle vue à chaque fois que le modèle change
 
-        double x = 20; // Position initiale pour la première classe
+    @Override
+    public void actualiser(Sujet o) {
+        getChildren().clear(); // Effacer les anciennes vues de classes
+
+        double x = 20;
         double y = 20;
 
         for (ClasseModele classe : modele.getClasses()) {
@@ -22,14 +28,12 @@ public class VueDiagramme extends Pane {
             vueClasse.setLayoutX(x);
             vueClasse.setLayoutY(y);
             getChildren().add(vueClasse);
-            x += 250; // Déplacement horizontal pour la prochaine classe
-            if (x > 750) { // Si on dépasse la largeur de la fenêtre on passe va la ligne suivante
-                x = 20; // Réinitialiser la position horizontale
-                y += 220; // Déplacement vertical pour la prochaine classe
+
+            x += 250; // Déplacer la prochaine classe vers la droite
+            if (x > 750) { // Si on dépasse la largeur de la fenêtre, on passe à la ligne suivante
+                x = 20; // Réinitialiser la position
+                y += 220;
             }
         }
     }
 }
-
-
-
