@@ -12,9 +12,9 @@ public class VueDiagramme extends Pane {
         actualiser();
     }
     public void actualiser() {
-        getChildren().clear();
+        getChildren().clear(); //recréer une nouvelle vue à chaque fois que le modèle change
 
-        double x = 20;
+        double x = 20; // Position initiale pour la première classe
         double y = 20;
 
         for (ClasseModele classe : modele.getClasses()) {
@@ -22,10 +22,10 @@ public class VueDiagramme extends Pane {
             vueClasse.setLayoutX(x);
             vueClasse.setLayoutY(y);
             getChildren().add(vueClasse);
-            x += 250;
-            if (x > 750) {
-                x = 20;
-                y += 220;
+            x += 250; // Déplacement horizontal pour la prochaine classe
+            if (x > 750) { // Si on dépasse la largeur de la fenêtre on passe va la ligne suivante
+                x = 20; // Réinitialiser la position horizontale
+                y += 220; // Déplacement vertical pour la prochaine classe
             }
         }
     }
