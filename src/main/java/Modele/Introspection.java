@@ -1,9 +1,14 @@
 package Modele;
 
+import java.io.File;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Introspection {
 
@@ -47,5 +52,49 @@ public class Introspection {
         }
 
         return classeModele;
+    }
+
+    private void listeFichiersClass(File dossier, List<File> resultat) {
+        File[] enfants = dossier.listFiles();
+        if (enfants == null) return;
+
+        for (File f : enfants) {
+            if (f.isDirectory()) {
+                listeFichiersClass(f, resultat);
+            } else if (f.getName().endsWith(".class")) {
+                resultat.add(f);
+            }
+        }
+    }
+
+    private String Nom(File racine, File fichierClass) {
+        String cheminRacine = racine.getAbsolutePath();
+        String cheminFichier = fichierClass.getAbsolutePath();
+
+        String relatif = cheminFichier.substring(cheminRacine.length() + 1);
+        relatif = relatif.substring(0, relatif.length() - ".class".length());
+
+        return relatif.replace(File.separatorChar, '.');
+    }   
+
+    public void analyserPackage(File dossierRacine) throws Exception {
+        if (dossierRacine == null || !dossierRacine.isDirectory()) {
+            return;
+        }
+
+        List<File> fichiersClass = new ArrayList<>();
+        listeFichiersClass(dossierRacine, fichiersClass);
+
+        URL[] urls = new URL[]{dossierRacine.toURI().toURL()};
+        try (URLClassLoader loader = new URLClassLoader(urls)) {
+            for (File fichier : fichiersClass) {
+                String nom = Nom(dossierRacine, fichier);
+                try {
+                    Class<?> c = loader.loadClass(nom);
+                    DiagrammeModele diagramme = new DiagrammeModele();
+                    diagramme.ajouterClasse(analyserClasse(c));
+                } catch (ClassNotFoundException | NoClassDefFoundError _) {}
+            }
+        }
     }
 }
