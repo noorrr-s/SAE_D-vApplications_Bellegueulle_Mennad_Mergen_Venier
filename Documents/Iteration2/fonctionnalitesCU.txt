@@ -1,0 +1,29 @@
+SAE 3.01 - Itération 2 : Fonctionnalités réalisées
+Équipe : Bellegueulle, Mennad, Mergen, Venier
+
+Pour cette deuxième itération, on a mis en place l'architecture MVC avec le patron Observateur, l'introspection d'un package complet, la détection des relations et les premières vues JavaFX.
+
+Conception
+- Mise en place du patron Observateur dans Modele/ :
+  - Sujet (interface) : enregistrerObservateur, supprimerObservateur, notifierObservateurs.
+  - Observateur (interface) : actualiser(Sujet).
+  - DiagrammeModele implémente Sujet et notifie les vues à chaque ajout de classe.
+- Mise en place du modèle MVC.
+
+Introspection
+- Extraction des attributs, méthodes et constructeurs.
+- Chargement et analyse d'un package/dossier complet de fichiers.
+
+Détection des Relations
+- Détection des relations dans Introspection : héritage, implémentation et associations
+
+Interface Graphique JavaFX
+- App Lanceur : fenêtre principale avec un bouton.
+- ControleurImport : ouvre un DirectoryChooser, lance l'introspection.
+- VueDiagramme : affiche automatiquement les classes en grille à chaque notification du modèle.
+- VueClasse : boîte UML à 3 compartiments.
+- VueRelation : tracé des flèches UML selon le type de relation.
+
+5. Cas d'utilisation couverts
+- UC1 (Analyser une classe / un package Java) : fonctionnel depuis l'interface JavaFX via "Importer un package".
+- UC2 (Visualiser le diagramme de classes) : affichage des boîtes UML en grille (intégration des flèches en cours).

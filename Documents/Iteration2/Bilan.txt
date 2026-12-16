@@ -1,0 +1,25 @@
+SAE 3.01 - Bilan de l'Itération 2
+
+Équipe : Bellegueulle, Mennad, Mergen, Venier
+
+1. État général de la version
+- Architecture MVC + patron Observateur en place.
+- Introspection d'un package complet.
+- Extraction des constructeurs fonctionnelle dans Introspection.
+- Modèle des relations, détection des relations.
+- Fenêtre JavaFX fonctionnelle permettant de choisir un dossier et d'afficher les classes.
+
+2. Validation et Tests
+- Tests unitaires présents dans src/main/Test/ :
+  TestAttribut, TestClasse, TestConstructeur, TestDiagramme, TestMethode, IntrospectionTest .
+
+3. Bugs connus et limitations
+- Relations non encore affichées dans VueDiagramme
+- Introspection : les paramètres des méthodes ne sont pas encore extraits.
+
+4. Écarts par rapport au planning
+- Les relations dans les diagrammes ainsi que la sélection/déplacement des classes sont décalés dans la prochaine itération.
+
+5. Prochaines étapes (Itération 3)
+- Relier RelationModele et VueRelation dans DiagrammeModele et VueDiagramme.
+- Implémenter les fonctionnalités de visibilité/filtrage.
