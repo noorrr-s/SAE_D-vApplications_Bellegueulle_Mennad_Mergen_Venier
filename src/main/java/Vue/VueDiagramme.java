@@ -22,18 +22,29 @@ public class VueDiagramme extends Pane implements Observateur {
 
         double x = 20;
         double y = 20;
+        double hauteurLigneMax = 0;
 
         for (ClasseModele classe : modele.getClasses()) {
             VueClasse vueClasse = new VueClasse(classe);
+            vueClasse.setPrefWidth(240);
+
+            int nbLignes = 1 + classe.getAttributs().size()
+                             + classe.getConstructeurs().size()
+                             + classe.getMethodes().size();
+            double hauteurEstimee = 40 + nbLignes * 20;
+
+            if (x > 20 && x + 250 > 770) {
+                x = 20;
+                y += hauteurLigneMax + 30;
+                hauteurLigneMax = 0;
+            }
+
             vueClasse.setLayoutX(x);
             vueClasse.setLayoutY(y);
             getChildren().add(vueClasse);
 
-            x += 250; // Déplacer la prochaine classe vers la droite
-            if (x > 750) { // Si on dépasse la largeur de la fenêtre, on passe à la ligne suivante
-                x = 20; // Réinitialiser la position
-                y += 220;
-            }
+            hauteurLigneMax = Math.max(hauteurLigneMax, hauteurEstimee);
+            x += 250;
         }
     }
 }
