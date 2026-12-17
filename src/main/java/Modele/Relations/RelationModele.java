@@ -28,24 +28,4 @@ public class RelationModele {
     public String getMultiplicite() {
         return multiplicite;
     }
-
-    @Override
-    public String toString() {
-        String fleche;
-        switch (type) {
-            case HERITAGE:
-                fleche = " --|> ";
-                break;
-            case IMPLEMENTATION:
-                fleche = " ..|> ";
-                break;
-            case ASSOCIATION:
-                fleche = " --(" + multiplicite + ")--> ";
-                break;
-            default:
-                fleche = " --> ";
-                break;
-        }
-        return source + fleche + cible;
-    }
 }
