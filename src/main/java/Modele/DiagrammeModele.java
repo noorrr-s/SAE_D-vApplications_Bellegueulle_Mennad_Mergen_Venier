@@ -1,5 +1,7 @@
 package Modele;
 
+import Modele.Relations.RelationModele;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -7,9 +9,11 @@ public class DiagrammeModele implements Sujet{
 
     private ArrayList<Observateur> observateurs;
     private List<ClasseModele> classes;
+    private List<RelationModele> relations;
 
     public DiagrammeModele(){
         this.classes = new ArrayList<>();
+        this.relations = new ArrayList<>();
         this.observateurs = new ArrayList<>();
     }
 
@@ -20,6 +24,15 @@ public class DiagrammeModele implements Sujet{
 
     public List<ClasseModele> getClasses() {
         return classes;
+    }
+
+    public void ajouterRelation(RelationModele relation) {
+        relations.add(relation);
+        notifierObservateurs();
+    }
+
+    public List<RelationModele> getRelations() {
+        return relations;
     }
 
     @Override

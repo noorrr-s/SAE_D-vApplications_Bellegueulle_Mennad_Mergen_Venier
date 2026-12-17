@@ -9,6 +9,7 @@ import java.net.URL;
 import java.lang.reflect.*;
 import java.net.URLClassLoader;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -142,12 +143,25 @@ public class Introspection {
 
         URL[] urls = new URL[]{dossierRacine.toURI().toURL()};
         try (URLClassLoader loader = new URLClassLoader(urls)) {
+            List<Class<?>> classesJava = new ArrayList<>();
             for (File fichier : fichiersClass) {
                 String nom = Nom(dossierRacine, fichier);
                 try {
                     Class<?> c = loader.loadClass(nom);
                     diagramme.ajouterClasse(analyserClasse(c));
+                    classesJava.add(c);
                 } catch (ClassNotFoundException | NoClassDefFoundError ignored) {}
+            }
+
+            Set<String> nomsClasses = new HashSet<>();
+            for (Class<?> classeJava : classesJava) {
+                nomsClasses.add(classeJava.getSimpleName());
+            }
+
+            for (Class<?> classeJava : classesJava) {
+                for (RelationModele relation : analyserRelations(classeJava, nomsClasses)) {
+                    diagramme.ajouterRelation(relation);
+                }
             }
         }
         return diagramme;
