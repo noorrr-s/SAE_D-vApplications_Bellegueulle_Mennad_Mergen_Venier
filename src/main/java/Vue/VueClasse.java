@@ -13,8 +13,18 @@ import java.util.List;
 
 public class VueClasse extends VBox {
 
+    private final ClasseModele classe;
+    private boolean selectionnee = false;
+
+    private static final String STYLE_NORMAL =
+            "-fx-background-color: white; -fx-border-color: #333333; -fx-border-width: 1.5; -fx-border-radius: 4; -fx-background-radius: 4;";
+    private static final String STYLE_SELECTION =
+            "-fx-background-color: #eef6ff; -fx-border-color: #1976d2; -fx-border-width: 2.5; -fx-border-radius: 4; -fx-background-radius: 4;";
+
 
     public VueClasse(ClasseModele classe) {
+        this.classe = classe;
+        setStyle(STYLE_NORMAL);
 
         setSpacing(4);
         setPadding(new Insets(8));
@@ -40,6 +50,17 @@ public class VueClasse extends VBox {
             Label label = new Label(elem.toString());
             getChildren().add(label);
         }
+    }
+
+    public ClasseModele getClasse() {
+        return classe;
+    }
+    public boolean isSelectionnee() {
+        return selectionnee;
+    }
+    public void setSelectionnee(boolean selectionnee) {
+        this.selectionnee = selectionnee;
+        setStyle(selectionnee ? STYLE_SELECTION : STYLE_NORMAL);
     }
 
 }
