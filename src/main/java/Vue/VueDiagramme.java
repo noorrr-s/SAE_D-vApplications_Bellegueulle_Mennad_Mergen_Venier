@@ -1,5 +1,6 @@
 package Vue;
 
+import Controleur.ControleurDeplacement;
 import Modele.ClasseModele;
 import Modele.DiagrammeModele;
 import Modele.Observateur;
@@ -15,12 +16,17 @@ import java.util.Optional;
 public class VueDiagramme extends Pane implements Observateur {
 
     private DiagrammeModele modele;
+    private ControleurDeplacement controleurDeplacement;
 
     public VueDiagramme(DiagrammeModele modele) {
         this.modele = modele;
+        this.controleurDeplacement = new ControleurDeplacement(this);
         this.modele.enregistrerObservateur(this);
-        actualiser(this.modele);// Afficher la vue initiale
-        initMenu();
+
+        // Désélectionner quand on clique dans le vide
+        this.setOnMousePressed(event -> controleurDeplacement.toutDeselectionner());
+
+        actualiser(this.modele); // Afficher la vue initiale
     }
 
     @Override
@@ -35,55 +41,31 @@ public class VueDiagramme extends Pane implements Observateur {
             VueClasse vueClasse = new VueClasse(classe);
             vueClasse.setPrefWidth(240);
 
-            int nbLignes = 1 + classe.getAttributs().size()
-                             + classe.getConstructeurs().size()
-                             + classe.getMethodes().size();
-            double hauteurEstimee = 40 + nbLignes * 20;
+            if (classe.aUnePosition()) {
+                vueClasse.setLayoutX(classe.getX());
+                vueClasse.setLayoutY(classe.getY());
+            } else {
+                int nbLignes = 1 + classe.getAttributs().size()
+                        + classe.getConstructeurs().size()
+                        + classe.getMethodes().size();
+                double hauteurEstimee = 40 + nbLignes * 20;
 
-            if (x > 20 && x + 250 > 770) {
-                x = 20;
-                y += hauteurLigneMax + 30;
-                hauteurLigneMax = 0;
+                if (x > 20 && x + 250 > 770) {
+                    x = 20;
+                    y += hauteurLigneMax + 30;
+                    hauteurLigneMax = 0;
+                }
+
+                classe.setPosition(x, y);
+                vueClasse.setLayoutX(x);
+                vueClasse.setLayoutY(y);
+
+                hauteurLigneMax = Math.max(hauteurLigneMax, hauteurEstimee);
+                x += 250;
             }
 
-            vueClasse.setLayoutX(x);
-            vueClasse.setLayoutY(y);
+            controleurDeplacement.attacher(vueClasse);
             getChildren().add(vueClasse);
-
-            hauteurLigneMax = Math.max(hauteurLigneMax, hauteurEstimee);
-            x += 250;
-        }
-    }
-
-    private void initMenu() {
-        ContextMenu menu = new ContextMenu();
-
-        MenuItem ajouterClasse = new MenuItem("Ajouter une classe");
-
-        ajouterClasse.setOnAction(event -> ajouterNouvelleClasse());
-
-        menu.getItems().add(ajouterClasse);
-
-        setOnMouseClicked(event -> {
-            if (event.getButton() == MouseButton.SECONDARY) {
-                menu.show(this, event.getScreenX(), event.getScreenY());
-            }
-        });
-    }
-
-    private void ajouterNouvelleClasse() {
-        TextInputDialog dialog = new TextInputDialog();
-
-        dialog.setTitle("Ajouter une classe");
-        dialog.setHeaderText("Nouvelle classe");
-        dialog.setContentText("Nom de la classe :");
-
-        Optional<String> resultat = dialog.showAndWait();
-
-        if (resultat.isPresent()) {
-            String nom = resultat.get();
-            ClasseModele classe = new ClasseModele(nom);
-            this.modele.ajouterClasse(classe);
         }
     }
 }
