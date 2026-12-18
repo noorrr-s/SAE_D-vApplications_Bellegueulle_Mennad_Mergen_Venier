@@ -10,6 +10,10 @@ public class ClasseModele {
     private List<MethodeModele> methodes;
     private List<ConstructeurModele> constructeurs;
 
+    //position de la classe dans le diagramme
+    private double x = -1;
+    private double y = -1;
+
     public ClasseModele(String nom) {
         this.nom = nom;
         this.attributs = new ArrayList<>();
@@ -52,6 +56,28 @@ public class ClasseModele {
 
     public List<ConstructeurModele> getConstructeurs() {
         return constructeurs;
+    }
+
+    public double getX() {
+        return x;
+    }
+    public double getY() {
+        return y;
+    }
+    public void setX(double x) {
+        this.x = x;
+    }
+    public void setY(double y) {
+        this.y = y;
+    }
+
+    public void setPosition(double x, double y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    public boolean aUnePosition() {
+        return x >= 0 && y >= 0;
     }
 
 
