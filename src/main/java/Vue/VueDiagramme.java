@@ -1,6 +1,7 @@
 package Vue;
 
 import Controleur.ControleurDiagramme;
+import Controleur.ControleurDeplacement;
 import Modele.ClasseModele;
 import Modele.DiagrammeModele;
 import Modele.Observateur;
@@ -14,13 +15,16 @@ public class VueDiagramme extends Pane implements Observateur {
 
     private DiagrammeModele modele;
     private ControleurDiagramme controleur;
+    private ControleurDeplacement controleurDeplacement;
 
     public VueDiagramme(DiagrammeModele modele) {
         this.modele = modele;
+        this.controleurDeplacement = new ControleurDeplacement(this);
         this.modele.enregistrerObservateur(this);
         actualiser(this.modele);// Afficher la vue initiale
         initMenu();
         this.controleur = new ControleurDiagramme(modele);
+        this.setOnMousePressed(event -> controleurDeplacement.toutDeselectionner());
     }
 
     @Override
@@ -36,8 +40,8 @@ public class VueDiagramme extends Pane implements Observateur {
             vueClasse.setPrefWidth(240);
 
             int nbLignes = 1 + classe.getAttributs().size()
-                             + classe.getConstructeurs().size()
-                             + classe.getMethodes().size();
+                    + classe.getConstructeurs().size()
+                    + classe.getMethodes().size();
             double hauteurEstimee = 40 + nbLignes * 20;
 
             if (x > 20 && x + 250 > 770) {
@@ -46,15 +50,22 @@ public class VueDiagramme extends Pane implements Observateur {
                 hauteurLigneMax = 0;
             }
 
-            vueClasse.setLayoutX(x);
-            vueClasse.setLayoutY(y);
-            getChildren().add(vueClasse);
+            if (classe.aUnePosition()) {
+                vueClasse.setLayoutX(classe.getX());
+                vueClasse.setLayoutY(classe.getY());
+            } else {
+                classe.setPosition(x, y);
+                vueClasse.setLayoutX(x);
+                vueClasse.setLayoutY(y);
+            }
 
             hauteurLigneMax = Math.max(hauteurLigneMax, hauteurEstimee);
             x += 250;
         }
     }
-
+            controleurDeplacement.attacher(vueClasse);
+            getChildren().add(vueClasse);
+  
     private void initMenu() {
         ContextMenu menu = new ContextMenu();
 
@@ -69,5 +80,6 @@ public class VueDiagramme extends Pane implements Observateur {
                 menu.show(this, event.getScreenX(), event.getScreenY());
             }
         });
+        }
     }
 }
