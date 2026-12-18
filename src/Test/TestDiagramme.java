@@ -1,5 +1,3 @@
-package Test;
-
 import Modele.ClasseModele;
 import Modele.DiagrammeModele;
 import org.junit.jupiter.api.Test;

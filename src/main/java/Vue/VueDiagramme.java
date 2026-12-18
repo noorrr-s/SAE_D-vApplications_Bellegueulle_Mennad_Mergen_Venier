@@ -5,7 +5,13 @@ import Modele.ClasseModele;
 import Modele.DiagrammeModele;
 import Modele.Observateur;
 import Modele.Sujet;
+import javafx.scene.control.ContextMenu;
+import javafx.scene.control.TextInputDialog;
+import javafx.scene.input.MouseButton;
+import javafx.scene.control.MenuItem;
 import javafx.scene.layout.Pane;
+
+import java.util.Optional;
 
 public class VueDiagramme extends Pane implements Observateur {
 
