@@ -1,32 +1,30 @@
 package Vue;
 
+import Controleur.ControleurDiagramme;
 import Controleur.ControleurDeplacement;
 import Modele.ClasseModele;
 import Modele.DiagrammeModele;
 import Modele.Observateur;
 import Modele.Sujet;
 import javafx.scene.control.ContextMenu;
-import javafx.scene.control.TextInputDialog;
 import javafx.scene.input.MouseButton;
 import javafx.scene.control.MenuItem;
 import javafx.scene.layout.Pane;
 
-import java.util.Optional;
-
 public class VueDiagramme extends Pane implements Observateur {
 
     private DiagrammeModele modele;
+    private ControleurDiagramme controleur;
     private ControleurDeplacement controleurDeplacement;
 
     public VueDiagramme(DiagrammeModele modele) {
         this.modele = modele;
         this.controleurDeplacement = new ControleurDeplacement(this);
         this.modele.enregistrerObservateur(this);
-
-        // Désélectionner quand on clique dans le vide
+        actualiser(this.modele);// Afficher la vue initiale
+        initMenu();
+        this.controleur = new ControleurDiagramme(modele);
         this.setOnMousePressed(event -> controleurDeplacement.toutDeselectionner());
-
-        actualiser(this.modele); // Afficher la vue initiale
     }
 
     @Override
@@ -63,9 +61,25 @@ public class VueDiagramme extends Pane implements Observateur {
 
             hauteurLigneMax = Math.max(hauteurLigneMax, hauteurEstimee);
             x += 250;
-
+        }
+    }
             controleurDeplacement.attacher(vueClasse);
             getChildren().add(vueClasse);
+  
+    private void initMenu() {
+        ContextMenu menu = new ContextMenu();
+
+        MenuItem ajouterClasse = new MenuItem("Ajouter une classe");
+
+        ajouterClasse.setOnAction(event -> controleur.ajouterNouvelleClasse());
+
+        menu.getItems().add(ajouterClasse);
+
+        setOnMouseClicked(event -> {
+            if (event.getButton() == MouseButton.SECONDARY) {
+                menu.show(this, event.getScreenX(), event.getScreenY());
+            }
+        });
         }
     }
 }
