@@ -61,10 +61,11 @@ public class VueDiagramme extends Pane implements Observateur {
 
             hauteurLigneMax = Math.max(hauteurLigneMax, hauteurEstimee);
             x += 250;
-        }
-    }
+
             controleurDeplacement.attacher(vueClasse);
             getChildren().add(vueClasse);
+        }
+    }
   
     private void initMenu() {
         ContextMenu menu = new ContextMenu();
@@ -80,6 +81,5 @@ public class VueDiagramme extends Pane implements Observateur {
                 menu.show(this, event.getScreenX(), event.getScreenY());
             }
         });
-        }
     }
 }
