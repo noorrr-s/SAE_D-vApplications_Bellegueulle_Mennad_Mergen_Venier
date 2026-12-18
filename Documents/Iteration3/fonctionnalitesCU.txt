@@ -1,0 +1,24 @@
+SAE 3.01 - Itération 3 : Fonctionnalités réalisées
+Équipe : Bellegueulle, Mennad, Mergen, Venier
+
+Pour cette troisième itération, nosu avons enrichi l'interface JavaFX et l'architecture MVC avec la gestion des onglets multiples, le déplacement des classes et l'ajout de classes depuis un menu.
+
+Gestion multi-onglets
+- Mise en place d'un TabPane dans App.java.
+- Création de ControleurOnglet :
+  - Ouverture d'un premier onglet au démarrage.
+  - Bouton "+ Nouvel onglet" permettant de créer plusieurs diagrammes indépendants.
+
+Sélection et déplacement libre des classes
+- Ajout de la gestion de position dans ClasseModele.
+- Création de ControleurDeplacement :
+  - Sélection visuelle d'une VueClasse au clic et désélection au clic sur le fond.
+
+Ergonomie & Menu contextuel
+- Ajout du style UML dans VueClasse.
+- Amélioration du placement automatique dans VueDiagramme pour éviter le chevauchement vertical des boîtes selon le nombre de lignes.
+- Ajout d'un menu contextuel dans VueDiagramme permettant d'ajouter une nouvelle classe.
+
+Cas d'utilisation couverts
+- UC2 (Manipuler le diagramme) : sélection, déplacement libre des classes et gestion de plusieurs diagrammes par onglets.
+- UC3 (Modifier le diagramme) : ajout d'une nouvelle classe via le menu contextuel (modification et suppression à venir).
