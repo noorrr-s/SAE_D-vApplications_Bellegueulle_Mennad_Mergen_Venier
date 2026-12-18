@@ -35,28 +35,28 @@ public class VueDiagramme extends Pane implements Observateur {
             VueClasse vueClasse = new VueClasse(classe);
             vueClasse.setPrefWidth(240);
 
+            int nbLignes = 1 + classe.getAttributs().size()
+                    + classe.getConstructeurs().size()
+                    + classe.getMethodes().size();
+            double hauteurEstimee = 40 + nbLignes * 20;
+
+            if (x > 20 && x + 250 > 770) {
+                x = 20;
+                y += hauteurLigneMax + 30;
+                hauteurLigneMax = 0;
+            }
+
             if (classe.aUnePosition()) {
                 vueClasse.setLayoutX(classe.getX());
                 vueClasse.setLayoutY(classe.getY());
             } else {
-                int nbLignes = 1 + classe.getAttributs().size()
-                        + classe.getConstructeurs().size()
-                        + classe.getMethodes().size();
-                double hauteurEstimee = 40 + nbLignes * 20;
-
-                if (x > 20 && x + 250 > 770) {
-                    x = 20;
-                    y += hauteurLigneMax + 30;
-                    hauteurLigneMax = 0;
-                }
-
                 classe.setPosition(x, y);
                 vueClasse.setLayoutX(x);
                 vueClasse.setLayoutY(y);
-
-                hauteurLigneMax = Math.max(hauteurLigneMax, hauteurEstimee);
-                x += 250;
             }
+
+            hauteurLigneMax = Math.max(hauteurLigneMax, hauteurEstimee);
+            x += 250;
 
             controleurDeplacement.attacher(vueClasse);
             getChildren().add(vueClasse);
