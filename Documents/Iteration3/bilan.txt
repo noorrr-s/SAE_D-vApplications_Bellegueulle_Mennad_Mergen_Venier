@@ -1,0 +1,31 @@
+SAE 3.01 - Bilan de l'Itération 3
+
+Équipe : Bellegueulle, Mennad, Mergen, Venier
+
+1. État général de la version
+- Interface JavaFX structurée en MVC avec plusieurs contrôleurs.
+- Onglets fonctionnel : possibilité d'ouvrir et de travailler sur plusieurs diagrammes simultanément.
+- Boîtes UML stylisées, sélectionnables au clic et déplaçables librement à la souris.
+- Ajout d'une nouvelle classe possible via clic droit sur le diagramme.
+- Placement automatique sans chevauchement vertical dans VueDiagramme.
+
+2. Validation et Tests
+- Tests unitaires présents dans src/Test/ :
+  TestAttribut, TestClasse, TestConstructeur, TestDiagramme, TestMethode, IntrospectionTest, IntrospectionRelationTest.
+- Validation manuelle JavaFX :
+  - Création de plusieurs onglets et import de packages indépendants validés.
+  - Sélection, désélection, glisser-déposer et conservation des positions validés.
+  - Ajout de classe par menu contextuel validé.
+
+3. Bugs connus et limitations
+- Relations non encore affichées dans VueDiagramme (branche Fabrique-Relation en cours d'intégration).
+- Les actions Modifier / Supprimer une classe ne sont pas encore implémentées.
+- Les paramètres des méthodes et des constructeurs ne sont pas encore dans l'introspection.
+
+4. Écarts par rapport au planning / Trello
+- Les tâches de visibilité/filtrage initialement prévues en Itération 3 ont été décalées pour le multi-onglets, le glisser-déposer et de l'ajout de classe (issus de l'Itération 4).
+
+5. Prochaines étapes (Itération 4)
+- Finaliser l'intégration des relations.
+- Ajouter la modification et la suppression de classes.
+- Implémenter les fonctionnalités de visibilité/filtrage.
